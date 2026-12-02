@@ -11,7 +11,7 @@ class DynamicsPreviewTests(unittest.TestCase):
     def test_codename_and_owner_gates_are_retained(self):
         catalog = json.loads((ROOT / "previews" / "index.json").read_text(encoding="utf-8"))
         self.assertEqual(1, catalog["schema_version"])
-        self.assertEqual({"signal-field", "dynamics-002"}, {item["id"] for item in catalog["previews"]})
+        self.assertEqual({"signal-field", "dynamics-002", "chroma-003"}, {item["id"] for item in catalog["previews"]})
         dynamics = next(item for item in catalog["previews"] if item["id"] == "dynamics-002")
         self.assertEqual("standalone-public", dynamics["classification"])
         self.assertEqual("prototype", dynamics["state"])
@@ -20,6 +20,19 @@ class DynamicsPreviewTests(unittest.TestCase):
         self.assertEqual("pending", dynamics["checks"]["owner_review"])
         self.assertEqual("not_packaged", dynamics["checks"]["packaging"])
         self.assertIn("browser_smoke.py", dynamics["browser_receipt"])
+
+    def test_chroma_candidate_remains_unreleased(self):
+        entries = json.loads((ROOT / "previews" / "index.json").read_text(encoding="utf-8"))["previews"]
+        item = next(x for x in entries if x["id"] == "chroma-003")
+        self.assertEqual("standalone-public", item["classification"])
+        self.assertEqual("prototype", item["state"])
+        self.assertEqual("pending", item["checks"]["owner_review"])
+        self.assertEqual("not_packaged", item["checks"]["packaging"])
+        page = (ROOT / item["asset"]).read_text(encoding="utf-8")
+        for marker in ("CHROMA-003", "connect-src 'none'", 'id="reset"', 'id="receipt"'):
+            self.assertIn(marker, page)
+        for prohibited in ("fetch(", "XMLHttpRequest", "WebSocket", "eval(", "127.0.0.1", "localhost"):
+            self.assertNotIn(prohibited, page)
 
     def test_dynamics_page_reuses_site_without_private_modules(self):
         page = (ROOT / "docs" / "dynamics.html").read_text(encoding="utf-8")

@@ -1,33 +1,47 @@
 {
-    "schema_version":  1,
-    "previews":  [
-                     {
-                         "id":  "signal-field",
-                         "title":  "Signal Field",
-                         "asset":  "docs/index.html",
-                         "classification":  "standalone-public",
-                         "state":  "prototype",
-                         "checks":  {
-                                        "source":  "passed",
-                                        "browser":  "passed",
-                                        "owner_review":  "pending",
-                                        "packaging":  "not_packaged"
-                                    },
-                         "browser_receipt":  "scripts/browser_smoke.py; native Chrome headless Windows 11, Nov 18 2026: READY, mode, accessibility, Play, immediate Pause/Resume, Stop, reset, Signal mode."
-                     },
-                     {
-                         "id":  "dynamics-002",
-                         "title":  "Three-Body Dynamics",
-                         "asset":  "docs/dynamics.html",
-                         "classification":  "standalone-public",
-                         "state":  "prototype",
-                         "checks":  {
-                                        "source":  "passed",
-                                        "browser":  "passed",
-                                        "owner_review":  "pending",
-                                        "packaging":  "not_packaged"
-                                    },
-                         "browser_receipt":  "scripts/browser_smoke.py; isolated Chrome smoke on Windows 11, Nov 18 2026: canvas, both budgets, mode accessibility, Replay, immediate Pause/Resume, Reset."
-                     }
-                 ]
+  "schema_version": 1,
+  "previews": [
+    {
+      "id": "signal-field",
+      "title": "Signal Field",
+      "asset": "docs/index.html",
+      "classification": "standalone-public",
+      "state": "prototype",
+      "checks": {
+        "source": "passed",
+        "browser": "passed",
+        "owner_review": "pending",
+        "packaging": "not_packaged"
+      },
+      "browser_receipt": "scripts/browser_smoke.py; native Chrome headless Windows 11, Nov 18 2026: READY, mode, accessibility, Play, immediate Pause/Resume, Stop, reset, Signal mode."
+    },
+    {
+      "id": "dynamics-002",
+      "title": "Three-Body Dynamics",
+      "asset": "docs/dynamics.html",
+      "classification": "standalone-public",
+      "state": "prototype",
+      "checks": {
+        "source": "passed",
+        "browser": "passed",
+        "owner_review": "pending",
+        "packaging": "not_packaged"
+      },
+      "browser_receipt": "scripts/browser_smoke.py; isolated Chrome smoke on Windows 11, Nov 18 2026: canvas, both budgets, mode accessibility, Replay, immediate Pause/Resume, Reset."
+    },
+    {
+      "id": "chroma-003",
+      "title": "Access Terminal",
+      "asset": "docs/chroma-003/index.html",
+      "classification": "standalone-public",
+      "state": "prototype",
+      "checks": {
+        "source": "passed",
+        "browser": "passed",
+        "owner_review": "pending",
+        "packaging": "not_packaged"
+      },
+      "browser_receipt": "scripts/chroma_smoke.py; exact tested commit eb809c249150fa8c6db9d97259aebea5bca464ff, 2026-12-02 UTC. Isolated headless browser: incorrect-answer rejection, progression, completion transcript, reset and network policy checks. 21 source tests passed; catalog validated. Asset SHA-256 5844ebaccd521693d836c2fb2ca43c5b92027cf6b583ed8f4a71a86d12559912. Owner acceptance pending."
+    }
+  ]
 }
