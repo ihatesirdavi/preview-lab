@@ -36,11 +36,12 @@
       "classification": "standalone-public",
       "state": "prototype",
       "checks": {
-        "source": "not_run",
-        "browser": "not_run",
+        "source": "passed",
+        "browser": "passed",
         "owner_review": "pending",
         "packaging": "not_packaged"
-      }
+      },
+      "browser_receipt": "scripts/chroma_smoke.py; exact tested commit eb809c249150fa8c6db9d97259aebea5bca464ff, 2026-12-02 UTC. Isolated headless browser: incorrect-answer rejection, progression, completion transcript, reset and network policy checks. 21 source tests passed; catalog validated. Asset SHA-256 5844ebaccd521693d836c2fb2ca43c5b92027cf6b583ed8f4a71a86d12559912. Owner acceptance pending."
     }
   ]
 }
