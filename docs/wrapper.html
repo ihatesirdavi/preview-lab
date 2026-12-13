@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WRAPPER-003 / Harness Window — public preview</title>
+<style>
+  :root{color-scheme:dark}
+  body{margin:0;font:15px/1.55 system-ui,sans-serif;background:#101418;color:#e8ecef}
+  main{max-width:52rem;margin:0 auto;padding:1.2rem 1rem 3rem}
+  header small{color:#8aa0b0;letter-spacing:.08em}
+  h1{font-size:1.35rem;margin:.2rem 0 .8rem}
+  .note{background:#16202a;border:1px solid #27343f;border-radius:.6rem;padding:.7rem .9rem;margin:1rem 0}
+  .frame{margin:1.4rem 0;border:1px solid #2c3a46;border-radius:.8rem;overflow:hidden;background:#0b0e12}
+  .frame .bar{display:flex;gap:.6rem;align-items:center;padding:.45rem .7rem;background:#141b22;border-bottom:1px solid #2c3a46;font-size:.85rem;color:#9fb3c0}
+  .frame .bar b{color:#e8ecef;font-weight:600}
+  .frame .body{padding: .9rem}
+  .list{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
+  .list li{display:grid;grid-template-columns:7.5rem 5rem 1fr;gap:.6rem;align-items:center;padding:.55rem .65rem;border:1px solid #27343f;border-radius:.55rem;background:#121820}
+  .tag{font-size:.78rem;padding:.1rem .45rem;border-radius:.4rem;background:#1d2833;color:#9fb3c0;justify-self:start}
+  .tag.exp{background:#3a2d16;color:#e2c07a}
+  .tag.head{background:#25203a;color:#b3a7e8}
+  code{font-size:.85rem;color:#9fb3c0}
+  .btn{display:inline-block;margin:.6rem .35rem 0 0;padding:.5rem .9rem;border:1px solid #3a4c5c;border-radius:.5rem;background:#182430;color:#dfe9f0;text-decoration:none;font-size:.9rem}
+  .statusbar{display:flex;justify-content:space-between;padding:.4rem .7rem;background:#0e1318;border-top:1px solid #2c3a46;font-size:.8rem;color:#8aa0b0}
+  footer{margin-top:2rem;color:#7d93a3;font-size:.85rem}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <small>PREVIEW LAB · STANDALONE MOCK</small>
+    <h1>WRAPPER-003 / Harness Window</h1>
+  </header>
+  <p>A standalone mock of a Windows desktop wrapper around a browser-based coding harness UI: it discovers local profiles, opens the web UI in its own window on loopback, and keeps a tray icon. This page is a <strong>static mock with invented data</strong> — no real harness, no live server, no credentials.</p>
+
+  <div class="note"><strong>What is real, separately:</strong> a packaged Windows x64 build exists and passed its packaged-build test suite (discovery, launch, connect, tray, reopen, exit; port-conflict and stale-pairing cases). This public page deliberately shows only mock data and does not link the build.</div>
+
+  <h2>First launch — profile picker (mock)</h2>
+  <div class="frame">
+    <div class="bar"><b>DeepSeek Harness wrapper</b> — choose a profile</div>
+    <div class="body">
+      <ul class="list">
+        <li><b>web</b><span class="tag">web</span><span>standard web profile · <code>…\profiles\web</code></span></li>
+        <li><b>sample-exp</b><span class="tag exp">experiment</span><span>extra local bundle installed · <code>…\profiles\sample-exp</code></span></li>
+        <li><b>headless</b><span class="tag head">headless</span><span>no web UI · never auto-selected · <code>…\profiles\headless</code></span></li>
+      </ul>
+      <p style="color:#8aa0b0;font-size:.85rem;margin-bottom:0">Buttons: <span class="btn" style="pointer-events:none">Connect</span> <span class="btn" style="pointer-events:none">Browse…</span> <span class="btn" style="pointer-events:none">Create isolated profile…</span></p>
+    </div>
+  </div>
+
+  <h2>Connected window (mock)</h2>
+  <div class="frame">
+    <div class="bar"><b>DeepSeek Harness — web</b> <span>· loopback only</span></div>
+    <div class="body">
+      <p>◀ mock of the wrapped harness UI: a chat composer, a session list, and a status strip. Non-loopback navigation is blocked in the real window; external links open in the default browser.</p>
+      <p style="color:#8aa0b0;font-size:.9rem">New session ▸ &nbsp; Sessions: 3 mock entries ▸</p>
+    </div>
+    <div class="statusbar"><span>Connected to http://127.0.0.1:0/ (query hidden)</span><span>tray: show · status · exit</span></div>
+  </div>
+
+  <h2>Rules the real wrapper enforces</h2>
+  <ul>
+    <li>Reads only profile metadata; never the credential store.</li>
+    <li>Reuses a running server only when the port's owning process command line matches the selected profile.</li>
+    <li>Launches through the harness's own loopback command; never opens a second browser.</li>
+    <li>Keeps its own per-pairing browser data, separate from other browsers and between pairings.</li>
+    <li>No default connection to any specific machine; the packaged app starts empty.</li>
+  </ul>
+
+  <footer>
+    <p>Mock page only: no live harness, no private routes, no beta download. Codename WRAPPER-003 until the owner authorizes an external name. Browser checks for this asset are static-load checks; the packaged application's own test receipts are kept privately.</p>
+  </footer>
+</main>
+</body>
+</html>

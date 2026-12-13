@@ -30,6 +30,15 @@ The real Chrome capture confirms browser startup; the reproducible native Chrome
 - **Native model verification:** eight Node.js tests cover initial symmetry, momentum, pairwise forces, determinism, energy conservation over 3,000 steps, error handling and finite close approaches. The measured relative energy drift for that sample is 0.000139%. This is a numerical observation for this initial condition, not an astronomical accuracy or benchmark claim.
 - **Browser verification:** the shared isolated Chrome smoke checks both studies, including mode changes and immediate pause/resume. Owner visual acceptance and packaging remain separate.
 - **Provenance:** independently authored educational preview; no connection or source mapping to any private application.
+
+## WRAPPER-003 / Harness Window
+
+[Open the standalone mock](docs/wrapper.html). A static mock of a Windows desktop wrapper around a browser-based coding harness: a first-launch profile picker (web / experiment / headless labels) and a connected window with a tray status strip.
+
+- **Mock data only:** every profile name, path, and status on the page is invented. No live harness, private route, credential, or beta download is linked or shown.
+- **Browser verification:** the mock page loads in isolated headless Chrome (title, picker, and connected-window sections render). The packaged Windows build's own test receipts are kept privately and are separate from this asset.
+- **Boundary:** codename WRAPPER-003 until the owner authorizes an external name; no mapping to any private repository, machine, or service.
+
 ## Transition and release evidence
 
 The [public preview catalog](previews/index.json) is validated by the [source validator](scripts/validate_preview.py). Every entry names a codename, local asset, visibility classification, maturity stage and evidence states for source, browser, owner review and packaging.
